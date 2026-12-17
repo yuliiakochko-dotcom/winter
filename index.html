@@ -1,1 +1,296 @@
 
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вебквест: Таємниця Різдвяної Зірки (6 клас)</title>
+    <style>
+        :root {
+            --bg-dark: #0b192c;
+            --card-bg: #162a45;
+            --gold: #f5b041;
+            --gold-hover: #f39c12;
+            --text-light: #f4f6f7;
+            --success: #2ecc71;
+            --error: #e74c3c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #1e3c72, var(--bg-dark));
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            border: 2px solid var(--gold);
+            border-radius: 16px;
+            max-width: 700px;
+            width: 100%;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            text-align: center;
+            position: relative;
+        }
+
+        h1 {
+            color: var(--gold);
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            color: var(--gold);
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 17px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            background-color: #0b192c;
+            border-radius: 10px;
+            height: 12px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            border: 1px solid rgba(245, 176, 65, 0.4);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--gold);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .step {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        button {
+            background-color: var(--gold);
+            color: #0b192c;
+            border: none;
+            padding: 14px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        button:hover {
+            background-color: var(--gold-hover);
+            transform: scale(1.02);
+        }
+
+        .option-btn {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            border: 1px solid rgba(245, 176, 65, 0.5);
+            text-align: left;
+        }
+
+        .option-btn:hover {
+            background-color: rgba(245, 176, 65, 0.25);
+            color: #fff;
+        }
+
+        input[type="text"] {
+            width: 80%;
+            padding: 12px;
+            font-size: 17px;
+            border-radius: 8px;
+            border: 2px solid var(--gold);
+            background-color: #0b192c;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            font-weight: bold;
+            min-height: 24px;
+        }
+
+        .hint {
+            font-size: 14px;
+            color: #bdc3c7;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .emoji-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(245, 176, 65, 0.2);
+            border: 1px solid var(--gold);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="progress-bar" id="progressContainer" style="display: none;">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- СТАРТОВИЙ ЕКРАН -->
+    <div class="step active" id="step-0">
+        <span class="emoji-icon">🌟</span>
+        <h1>Таємниця Різдвяної Зірки</h1>
+        <p>Вітаємо, шестикласнику! Напередодні Святвечора хуртовина замела стежки до української оселі, а Різдвяна Зірка втратила своє сяйво.</p>
+        <p>Пройди <strong>5 випробувань</strong>, розгадай давні українські традиції та допоможи родині зібратися за святковим столом!</p>
+        <button onclick="startGame()">Розпочати квест ✨</button>
+    </div>
+
+    <!-- ЗАВДАННЯ 1 -->
+    <div class="step" id="step-1">
+        <span class="badge">Завдання 1 з 5 • Святковий стіл</span>
+        <h2>Скільки страв має бути на столі?</h2>
+        <p>Господиня готує Святвечір. За давньою українською традицією на столі має бути певна кількість пісних страв — за кількістю місяців у році та апостолів.</p>
+        <div class="options">
+            <button class="option-btn" onclick="checkChoice(1, false)">7 страв</button>
+            <button class="option-btn" onclick="checkChoice(1, true)">12 страв</button>
+            <button class="option-btn" onclick="checkChoice(1, false)">9 страв</button>
+        </div>
+        <div class="feedback" id="fb-1"></div>
+    </div>
+
+    <!-- ЗАВДАННЯ 2 -->
+    <div class="step" id="step-2">
+        <span class="badge">Завдання 2 з 5 • Головна страва</span>
+        <h2>Відгадай загадку</h2>
+        <p>«Я — найголовніша страва Святвечора. Мене варять із пшениці, додають тертий мак, волоські горіхи, родзинки та запашний мед. З мене починають вечерю».</p>
+        <p class="hint">Підказка: слово складається з 4 літер.</p>
+        <input type="text" id="input-2" placeholder="Введіть назву страви...">
+        <br>
+        <button onclick="checkText(2, ['кутя', 'куті'])">Перевірити відповідь</button>
+        <div class="feedback" id="fb-2"></div>
+    </div>
+
+    <!-- ЗАВДАННЯ 3 -->
+    <div class="step" id="step-3">
+        <span class="badge">Завдання 3 з 5 • Оберіг оселі</span>
+        <h2>Що господар заносить до хати?</h2>
+        <p>Напередодні Різдва господар заносить на покуть (у почесний куток хати) житній або пшеничний сніп — символ урожаю, добробуту та духу предків.</p>
+        <div class="options">
+            <button class="option-btn" onclick="checkChoice(3, false)">Коровай</button>
+            <button class="option-btn" onclick="checkChoice(3, false)">Рушник</button>
+            <button class="option-btn" onclick="checkChoice(3, true)">Дідух</button>
+        </div>
+        <div class="feedback" id="fb-3"></div>
+    </div>
+
+    <!-- ЗАВДАННЯ 4 -->
+    <div class="step" id="step-4">
+        <span class="badge">Завдання 4 з 5 • Різдвяний театр</span>
+        <h2>Як називається мандрівний театр?</h2>
+        <p>На Різдво хлопці та дівчата носять восьмикутну зірку, співають колядки та розігрують виставу зі скринькою-будиночком і ляльками або живими акторами (Цар, Пастухи, Ангел).</p>
+        <p class="hint">Підказка: слово починається на літеру «В» (6 літер).</p>
+        <input type="text" id="input-4" placeholder="Введіть назву...">
+        <br>
+        <button onclick="checkText(4, ['вертеп'])">Перевірити відповідь</button>
+        <div class="feedback" id="fb-4"></div>
+    </div>
+
+    <!-- ЗАВДАННЯ 5 -->
+    <div class="step" id="step-5">
+        <span class="badge">Завдання 5 з 5 • Світова слава</span>
+        <h2>Яка українська пісня підкорила світ?</h2>
+        <p>Цю українську новорічно-різдвяну мелодію обробив композитор Микола Леонтович. У світі вона відома як «Carol of the Bells» і звучить у відомих різдвяних фільмах.</p>
+        <div class="options">
+            <button class="option-btn" onclick="checkChoice(5, true)">«Щедрик»</button>
+            <button class="option-btn" onclick="checkChoice(5, false)">«Добрий вечір тобі, пане господарю»</button>
+            <button class="option-btn" onclick="checkChoice(5, false)">«Нова радість стала»</button>
+        </div>
+        <div class="feedback" id="fb-5"></div>
+    </div>
+
+    <!-- ФІНАЛЬНИЙ ЕКРАН -->
+    <div class="step" id="step-6">
+        <span class="emoji-icon">🎄✨</span>
+        <h1>Різдвяна Зірка засяяла!</h1>
+        <p id="final-score"></p>
+        <p>Ти чудово знаєш українські різдвяні традиції! Нехай у твоїй оселі завжди панують мир, злагода та святковий настрій.</p>
+        <p><strong>Христос Рождається! — Славімо Його!</strong></p>
+        <button onclick="restartGame()">Пройти квест ще раз 🔄</button>
+    </div>
+</div>
+
+<script>
+    let currentStep = 0;
+    let score = 0;
+    const totalSteps = 5;
+    let answeredSteps = {};
+
+    function updateProgress() {
+        const container = document.getElementById('progressContainer');
+        const fill = document.getElementById('progressFill');
+        if (currentStep === 0 || currentStep > totalSteps) {
+            container.style.display = 'none';
+        } else {
+            container.style.display = 'block';
+            fill.style.width = ((currentStep - 1) / totalSteps) * 100 + '%';
+        }
+    }
+
+    function showStep(stepNumber) {
+        document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+        document.getElementById('step-' + stepNumber).classList.add('active');
+        currentStep = stepNumber;
+        updateProgress();
+    }
+
+    function startGame() {
+        score = 0;
+        answeredSteps = {};
+        showStep(1);
+    }
+
+    function checkChoice(step, isCorrect) {
